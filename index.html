@@ -1,277 +1,394 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anh Quốc Fitness - Pro Personal Trainer</title>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<meta name="description" content="Anh Quốc Fitness - Pro Personal Trainer. Đăng ký PT Offline, PT Online, xoa bóp.">
+<title>Anh Quốc Fitness | Pro Personal Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;900&display=swap" rel="stylesheet">
 <style>
-:root{--n:#0b2545;--be:#f3e9d2;--card:#fffaf0;--t:#0b2545;color-scheme:light}
+:root{--navy:#0b2a5b;--deep:#071d42;--gold:#f5b82e;--ink:#14213d;--line:#c5cfe2}
 *{box-sizing:border-box}
-body{margin:0;font:15px/1.6 'Be Vietnam Pro',system-ui,sans-serif;background:var(--be);color:var(--t)}
-a{color:inherit}
-header{background:var(--n);color:var(--be);text-align:center;padding:22px 12px}
-.mark{display:inline-grid;place-items:center;width:70px;height:70px;border:3px solid var(--be);border-radius:50%;font-weight:800;font-size:26px}
-.brand b{display:block;font-size:clamp(28px,9vw,46px);font-weight:800;line-height:1.2}
-.brand span{display:block;font-size:18px;font-weight:600;letter-spacing:.5em}
-.brand small{display:block;font-size:11px;letter-spacing:.14em;margin-top:6px}
-nav{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px;background:var(--n)}
-nav a{display:grid;place-items:center;min-height:42px;background:var(--be);color:var(--n);border-radius:8px;text-decoration:none;font-weight:800;font-size:12px;text-transform:uppercase;text-align:center}
-@media(min-width:700px){nav{grid-template-columns:repeat(6,1fr)}}
-main{max-width:760px;margin:auto;padding:14px}
-section{scroll-margin-top:120px;margin:24px 0}
-h2{font-weight:800;text-transform:uppercase;text-align:center;margin:0 0 12px;font-size:22px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.goi{background:var(--card);border:2px solid var(--n);border-radius:16px;overflow:hidden;text-align:center}
-.goi b{display:block;background:var(--n);color:var(--be);padding:8px;text-transform:uppercase;font-size:14px}
-.goi strong{display:block;font-size:30px;font-weight:800;padding-top:6px}
-.goi small{display:block;padding:0 8px 6px}
-.goi button{display:block;width:calc(100% - 16px);margin:6px 8px 8px;padding:12px;border:0;border-radius:10px;background:var(--n);color:var(--be);font:800 16px 'Be Vietnam Pro',sans-serif;text-transform:uppercase;cursor:pointer}
-.goi.le{grid-column:1/-1}
-.goi.le strong{font-size:34px}
-.box{background:var(--card);border:2px solid var(--n);border-radius:14px;padding:12px 14px;margin-bottom:10px}
-.box h3{margin:0 0 6px;text-transform:uppercase;font-size:15px}
-.lienhe{display:block;background:var(--n);color:var(--be);font-weight:800;text-align:center;padding:14px;margin:8px 0;border-radius:12px;text-decoration:none;overflow-wrap:anywhere}
-.btn{display:inline-block;background:var(--n);color:var(--be);border:0;border-radius:10px;padding:8px 12px;font:700 14px 'Be Vietnam Pro',sans-serif;cursor:pointer;margin:4px 0}
-.v{display:none}.v.on{display:block}
-#dk,#tt,#tc{max-width:760px;margin:auto;padding:14px}
-form,.info{background:var(--card);border:2px solid var(--n);border-radius:14px;padding:14px;margin-bottom:14px}
-label{display:block;margin:10px 0;font-weight:600}
-input,select,textarea{display:block;width:100%;font:inherit;padding:10px;margin-top:4px;border:1px solid #7a8aa6;border-radius:8px;background:#fff;color:var(--t)}
-fieldset{border:1px solid #7a8aa6;border-radius:8px;margin:10px 0}
-fieldset label{display:inline-block;margin-right:12px}
-fieldset input{display:inline;width:auto}
-.contract{white-space:pre-line;background:#fff;border:1px solid var(--n);border-radius:8px;padding:10px;font-size:14px;margin:8px 0}
-.qr{display:block;width:100%;max-width:300px;margin:10px auto;border-radius:12px;background:#fff}
-.info p{margin:8px 0}
-#demo{background:#b3261e;color:#fff;text-align:center;padding:6px;font-weight:600}
-#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
-#fx i{position:absolute;top:-6vh;font-style:normal;opacity:.85;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(114vh) rotate(360deg)}}
-#fx .wind{left:-10vw;animation-name:wind}
-@keyframes wind{to{transform:translate(120vw,18vh) rotate(500deg)}}
-@media(prefers-reduced-motion:reduce){#fx{display:none}}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:#eef2f9;line-height:1.5}
+header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;letter-spacing:.03em}
+.mono{width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:17px;flex:none}
+.burger{width:48px;height:48px;border:2px solid #fff;border-radius:10px;background:none;cursor:pointer;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
+.burger span{width:22px;height:3px;background:#fff;border-radius:2px}
+.menu{position:fixed;inset:0;z-index:30;background:var(--deep);display:none;flex-direction:column;justify-content:center;align-items:center}
+.menu.open{display:flex}
+.menu a{width:min(84%,360px);text-align:center;color:#fff;text-decoration:none;font-weight:900;font-size:clamp(17px,5vw,21px);letter-spacing:.03em;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.menu a:hover{color:var(--gold)}
+.menu .x{position:absolute;top:12px;right:14px;width:48px;height:48px;border:2px solid #fff;border-radius:10px;background:none;color:#fff;font-size:20px;cursor:pointer}
+.hero{position:relative;z-index:1;background:linear-gradient(160deg,var(--navy),var(--deep));color:#fff;text-align:center;padding:56px 18px 60px}
+.hero .mono{width:88px;height:88px;font-size:32px;margin:0 auto}
+.hero h1{margin:16px 0 6px;font-size:clamp(34px,10vw,60px);font-weight:900;line-height:1.05;letter-spacing:.02em}
+.hero p{margin:0 0 28px;font-weight:600;letter-spacing:.3em;font-size:13px}
+section{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:44px 16px 8px}
+h2{margin:0 0 22px;text-align:center;font-weight:900;font-size:25px;color:var(--navy)}
+h2::after{content:"";display:block;width:56px;height:4px;background:var(--gold);margin:10px auto 0;border-radius:2px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:360px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(11,42,91,.12);display:flex;flex-direction:column}
+.top{background:var(--navy);color:#fff;text-align:center;font-weight:900;padding:12px 8px;font-size:15px}
+.price{font-size:clamp(17px,5vw,22px);font-weight:900;color:var(--navy);text-align:center;padding:14px 8px 2px}
+.note{font-size:13px;color:#4f607e;text-align:center;padding:0 12px 12px;margin:0}
+.card .btn{margin:auto 14px 14px;width:auto}
+.wide{grid-column:1/-1}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--gold);color:var(--navy);font:inherit;font-weight:900;font-size:17px;letter-spacing:.06em;padding:14px;cursor:pointer;text-align:center;text-decoration:none}
+.btn.line{background:var(--navy);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.info{background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:14px;border-left:6px solid var(--gold);box-shadow:0 2px 10px rgba(11,42,91,.08)}
+.info h3,.box h3{margin:0 0 6px;font-weight:900;color:var(--navy);font-size:18px}
+.info ol{margin:0;padding-left:20px}
+.info li{margin:6px 0}
+.box{background:#fff;border-radius:14px;padding:18px;margin-top:20px;box-shadow:0 2px 10px rgba(11,42,91,.08)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.opt{display:inline-flex;align-items:center;gap:6px;margin:4px 16px 4px 0;font-weight:600;font-size:15px}
+.opt input{width:auto}
+.terms{font-size:14px;background:#f2f5fb;border-radius:10px;padding:12px 12px 12px 30px;max-height:210px;overflow:auto;line-height:1.6;margin:0}
+.err{color:#c0162c;font-weight:700;font-size:14px;min-height:20px;margin:8px 0 0}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(7,29,66,.75);overflow:auto;padding:24px 12px;display:flex;justify-content:center;align-items:flex-start}
+.modal[hidden],.step[hidden]{display:none!important}
+.sheet{position:relative;background:#fff;border-radius:18px;padding:24px 18px;width:100%;max-width:520px}
+.sheet h3{margin:0 0 14px;font-weight:900;font-size:22px;color:var(--navy);padding-right:44px}
+.close{position:absolute;top:12px;right:12px;width:40px;height:40px;border:0;border-radius:50%;background:#e9eef7;font-size:18px;cursor:pointer}
+.qr{display:block;width:240px;max-width:80%;margin:10px auto;border-radius:12px}
+.bank{background:#f2f5fb;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.7}
+#fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fx{position:absolute;top:-8vh;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx,0),115vh) rotate(300deg)}}
+.sun{position:absolute;inset:-20%;background:radial-gradient(circle at 80% 4%,rgba(255,206,90,.45),transparent 55%);animation:glow 7s ease-in-out infinite}
+@keyframes glow{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.fx,.sun{animation:none}.fx{display:none}}
 </style>
 </head>
 <body>
 <div id="fx"></div>
-<div id="demo" hidden>Bản xem thử: chưa gắn link máy chủ, đăng ký chưa được gửi</div>
-<header><div class="mark">AQ</div><div class="brand"><b>ANH QUỐC</b><span>FITNESS</span><small>PRO PERSONAL TRAINER</small></div></header>
-<nav>
-<a href="#off">Giá PT Offline</a><a href="#onl">Giá PT Online</a><a href="#xoa">Giá Xoa Bóp</a>
-<a href="#vept">Biết thêm về PT</a><a href="#lh">Liên hệ</a><a href="#tracuu">Tra cứu</a>
+
+<header>
+  <div class="logo"><span class="mono">AQ</span>ANH QUỐC FITNESS</div>
+  <button class="burger" id="burger" aria-label="Mở menu"><span></span><span></span><span></span></button>
+</header>
+
+<nav class="menu" id="menu">
+  <button class="x" id="closeMenu" aria-label="Đóng menu">✕</button>
+  <a href="#lien-he">LIÊN HỆ</a>
+  <a href="#gia-pt">GIÁ PT ON - OFF</a>
+  <a href="#biet-them">BIẾT THÊM VỀ PT</a>
+  <a href="#xoa-bop">GIÁ XOA BÓP - TRA CỨU</a>
 </nav>
-<main>
-<div id="home" class="v on">
-<section id="off"><h2>Giá PT Offline</h2><div class="grid" id="goff"></div></section>
-<section id="onl"><h2>Giá PT Online</h2><div class="grid" id="gon"></div></section>
-<section id="xoa"><h2>Giá Xoa Bóp</h2><div class="grid" id="gxb"></div></section>
-<section id="vept"><h2>Biết thêm về PT</h2>
-<div class="box"><h3>Chứng chỉ</h3><ol>
-<li>Tốt nghiệp Khoá Đào Tạo Huấn Luyện Viên Và Vận Động Viên Cấp Cao P&amp;T (Trần Hoàng Duy Phúc)</li>
-<li>Tốt nghiệp Khoá Liên Đoàn Cử Tạ - Thể Hình Việt Nam</li></ol></div>
-<div class="box"><h3>Quyền lợi khách hàng</h3><ol>
-<li>Lộ trình rõ ràng - cá nhân hoá</li><li>Hướng dẫn kỹ thuật tiêu chuẩn</li><li>Hỗ trợ lên thực đơn khoa học</li></ol></div>
-<div class="box"><h3>Thế mạnh chuyên môn</h3><ol>
-<li>Hỗ trợ tăng cân - tăng cơ - giảm mỡ</li><li>Hỗ trợ người có bệnh lí</li><li>Hỗ trợ người ít vận động</li></ol></div>
+
+<div class="hero">
+  <span class="mono">AQ</span>
+  <h1>ANH QUỐC<br>FITNESS</h1>
+  <p>PRO PERSONAL TRAINER</p>
+  <button class="btn" data-pkg="" style="max-width:340px;margin:0 auto">ĐĂNG KÝ NGAY</button>
+</div>
+
+<section id="gia-pt">
+  <h2>GIÁ PT OFFLINE</h2>
+  <div class="grid">
+    <div class="card"><div class="top">3 BUỔI / TUẦN</div><div class="price">2.400.000đ</div><p class="note">12 buổi / tháng</p><button class="btn" data-pkg="PT3">ĐĂNG KÝ</button></div>
+    <div class="card"><div class="top">4 BUỔI / TUẦN</div><div class="price">3.200.000đ</div><p class="note">16 buổi / tháng</p><button class="btn" data-pkg="PT4">ĐĂNG KÝ</button></div>
+    <div class="card"><div class="top">5 BUỔI / TUẦN</div><div class="price">4.000.000đ</div><p class="note">20 buổi / tháng</p><button class="btn" data-pkg="PT5">ĐĂNG KÝ</button></div>
+    <div class="card"><div class="top">6 BUỔI / TUẦN</div><div class="price">4.800.000đ</div><p class="note">24 buổi / tháng</p><button class="btn" data-pkg="PT6">ĐĂNG KÝ</button></div>
+    <div class="card wide"><div class="top">BUỔI LẺ - 60 PHÚT</div><div class="price">250.000đ / buổi</div><p class="note">Dành cho thành viên không đăng ký gói dài hạn</p><button class="btn" data-pkg="LE">ĐĂNG KÝ</button></div>
+  </div>
+
+  <h2 style="margin-top:40px">GIÁ PT ONLINE</h2>
+  <div class="grid">
+    <div class="card wide"><div class="top">PT ONLINE - 1 NĂM</div><div class="price">6.000.000đ</div><p class="note">Huấn luyện online theo lộ trình cá nhân hoá</p><button class="btn" data-pkg="ON">ĐĂNG KÝ</button></div>
+  </div>
 </section>
-<section id="lh"><h2>Liên hệ</h2>
-<a class="lienhe" target="_blank" rel="noopener" href="https://zalo.me/0392009171">Zalo: 039.2009.171</a>
-<a class="lienhe" target="_blank" rel="noopener" href="https://www.facebook.com/share/1E8amTifWe/?mibextid=wwXIfr">Facebook: Nguyễn Quốc</a>
-<a class="lienhe" href="mailto:nguyenleanhquoc14@gmail.com">Gmail: nguyenleanhquoc14@gmail.com</a>
-<a class="lienhe" href="tel:0392009171">Gọi điện: 039.2009.171</a>
+
+<section id="biet-them">
+  <h2>BIẾT THÊM VỀ PT</h2>
+  <div class="info">
+    <h3>Chứng chỉ</h3>
+    <ol>
+      <li>Tốt nghiệp Khoá Đào Tạo Huấn Luyện Viên Và Vận Động Viên Cấp Cao P&amp;T (Trần Hoàng Duy Phúc)</li>
+      <li>Tốt nghiệp Khoá Liên Đoàn Cử Tạ - Thể Hình Việt Nam</li>
+    </ol>
+  </div>
+  <div class="info">
+    <h3>Quyền lợi khách hàng</h3>
+    <ol>
+      <li>Lộ trình rõ ràng - cá nhân hoá</li>
+      <li>Hướng dẫn kỹ thuật tiêu chuẩn</li>
+      <li>Hỗ trợ lên thực đơn khoa học</li>
+    </ol>
+  </div>
+  <div class="info">
+    <h3>Thế mạnh chuyên môn</h3>
+    <ol>
+      <li>Hỗ trợ tăng cân - tăng cơ - giảm mỡ</li>
+      <li>Hỗ trợ người có bệnh lí</li>
+      <li>Hỗ trợ người ít vận động</li>
+    </ol>
+  </div>
 </section>
-</div>
 
-<div id="dk" class="v">
-<h2>Đăng ký</h2>
-<p id="dkt" style="text-align:center;font-weight:800"></p>
-<form id="f">
-<h3>1. Thông tin</h3>
-<label>Họ &amp; Tên<input name="ten" required></label>
-<label>SĐT<input name="sdt" type="tel" pattern="0[0-9]{9}" required></label>
-<label>Mail<input name="mail" type="email" required></label>
-<h3>2. Câu hỏi</h3>
-<label>Anh/Chị sinh năm bao nhiêu<input name="Năm sinh" type="number" min="1930" max="2020" required></label>
-<label>Giới tính<select name="Giới tính"><option>Nam<option>Nữ</select></label>
-<label>Công việc hiện tại<input name="Công việc"></label>
-<label>Sinh hoạt hằng ngày<textarea name="Sinh hoạt"></textarea></label>
-<label>Đã tập gym chưa<select name="Đã tập gym"><option>Chưa<option>Có</select></label>
-<label>Tập được bao lâu<select name="Thời gian tập"><option>Chưa tập<option>Dưới nửa năm<option>Dưới 1 năm<option>Dưới 2 năm<option>Dưới 3 năm</select></label>
-<fieldset><legend>Mục tiêu</legend>
-<label><input type="checkbox" name="Mục tiêu" value="Tăng cân"> Tăng cân</label>
-<label><input type="checkbox" name="Mục tiêu" value="Tăng cơ"> Tăng cơ</label>
-<label><input type="checkbox" name="Mục tiêu" value="Giảm mỡ"> Giảm mỡ</label></fieldset>
-<label>Tình trạng bệnh lí<select name="Bệnh lí"><option>Không<option>Có</select></label>
-<label>Nếu có thì là gì<input name="Chi tiết bệnh lí"></label>
-<label>Tập được bao nhiêu buổi/tuần cùng PT<select name="Buổi/tuần"><option>3b/tuần<option>4b/tuần<option>5b/tuần<option>6b/tuần<option>Buổi lẻ</select></label>
-<h3>3. Hợp đồng</h3>
-<div class="contract" id="hd"></div>
-<label>Ký tên (gõ đầy đủ họ tên)<input name="ky" required></label>
-<label><input type="checkbox" required style="display:inline;width:auto"> Tôi đồng ý với hợp đồng trên.</label>
-<button class="btn" style="width:100%;padding:14px;font-size:16px">Ký hợp đồng và thanh toán</button>
-</form>
-</div>
+<section id="xoa-bop">
+  <h2>GIÁ XOA BÓP - TRA CỨU</h2>
+  <div class="grid">
+    <div class="card wide"><div class="top">XOA BÓP BASIC</div><div class="price">1.000.000đ</div><p class="note">1 gói toàn diện</p><button class="btn" data-pkg="XB">ĐĂNG KÝ</button></div>
+  </div>
 
-<div id="tt" class="v">
-<h2>Thanh toán</h2>
-<div id="pay"></div>
-<form><label>Gửi ảnh chụp màn hình chuyển khoản<input type="file" id="anh" accept="image/*"></label>
-<p id="tts"></p></form>
-</div>
+  <div class="box">
+    <h3>Tra cứu đăng ký</h3>
+    <form id="lk">
+      <label for="lkPhone">Số điện thoại đã đăng ký</label>
+      <input id="lkPhone" type="tel" required pattern="[0-9 .]{9,14}">
+      <button class="btn line" style="margin-top:12px">TRA CỨU</button>
+    </form>
+    <p class="note" id="lkOut" style="text-align:left;padding:0;margin-top:10px"></p>
+  </div>
 
-<div id="tc" class="v">
-<h2>Tra cứu</h2>
-<form id="ft"><label>Số điện thoại đã đăng ký<input name="sdt" type="tel" required></label>
-<button class="btn">Tra cứu</button></form>
-<div id="kq"></div>
-<form id="fp"><h3>Dành cho PT: ghi nhận buổi tập</h3>
-<label>Mã PT<input name="tok" type="password" required></label>
-<label>SĐT học viên<input name="sdt" type="tel" required></label>
-<label>Ngày tập<input name="date" type="date" required></label>
-<label>Số phút<input name="minutes" type="number" value="60" min="1"></label>
-<button class="btn">Ghi nhận</button>
-<p id="pt"></p></form>
+  <div class="box">
+    <h3>Điểm danh buổi tập</h3>
+    <form id="ci">
+      <label for="ciPhone">Số điện thoại đã đăng ký</label>
+      <input id="ciPhone" type="tel" required pattern="[0-9 .]{9,14}">
+      <label for="ciDate">Ngày tập</label>
+      <input id="ciDate" type="date" required>
+      <label for="ciMin">Số phút tập</label>
+      <input id="ciMin" type="number" min="1" max="300" required>
+      <button class="btn" style="margin-top:14px">GHI NHẬN BUỔI TẬP</button>
+    </form>
+    <p class="note" id="ciMsg" style="text-align:left;padding:0;margin-top:10px"></p>
+  </div>
+</section>
+
+<section id="lien-he">
+  <h2>LIÊN HỆ</h2>
+  <div class="box" style="margin-top:0">
+    <a class="btn" href="https://zalo.me/0392009171" target="_blank" rel="noopener">ZALO: 039.2009.171</a>
+    <a href="https://zalo.me/0392009171" target="_blank" rel="noopener"><img class="qr" src="zalo-qr.png" alt="Mã QR Zalo Nguyễn Lê Anh Quốc"></a>
+    <a class="btn line" style="margin-top:12px" href="https://www.facebook.com/share/1E8amTifWe/?mibextid=wwXIfr" target="_blank" rel="noopener">FACEBOOK: NGUYỄN QUỐC</a>
+    <a class="btn line" style="margin-top:12px" href="mailto:nguyenleanhquoc14@gmail.com">GMAIL: nguyenleanhquoc14@gmail.com</a>
+  </div>
+</section>
+<footer style="text-align:center;padding:30px 16px 40px;font-size:13px;color:#4f607e">© Anh Quốc Fitness · Pro Personal Trainer</footer>
+
+<!-- Cửa sổ đăng ký: 5 bước -->
+<div class="modal" id="modal" hidden>
+  <div class="sheet">
+    <button class="close" id="closeReg" aria-label="Đóng">✕</button>
+
+    <div class="step" data-step="1">
+      <h3>ĐĂNG KÝ TÀI KHOẢN</h3>
+      <label for="name">Họ và tên</label>
+      <input id="name" required autocomplete="name">
+      <label for="phone">Số điện thoại</label>
+      <input id="phone" type="tel" required pattern="[0-9 .]{9,14}">
+      <label for="email">Email</label>
+      <input id="email" type="email" required>
+      <label for="pkg">Gói đăng ký</label>
+      <select id="pkg" required></select>
+      <button class="btn" id="n1" type="button" style="margin-top:18px">TIẾP TỤC</button>
+    </div>
+
+    <div class="step" data-step="2" hidden>
+      <h3>THÔNG TIN CÁ NHÂN</h3>
+      <label for="birth">Anh/Chị sinh năm bao nhiêu?</label>
+      <input id="birth" type="number" min="1940" max="2015" required>
+      <label>Giới tính</label>
+      <label class="opt"><input type="radio" name="gender" value="Nam" required> Nam</label>
+      <label class="opt"><input type="radio" name="gender" value="Nữ"> Nữ</label>
+      <label for="job">Công việc hiện tại</label>
+      <input id="job" required>
+      <label for="routine">Sinh hoạt hằng ngày</label>
+      <textarea id="routine" rows="3" required></textarea>
+      <label>Đã tập gym chưa?</label>
+      <label class="opt"><input type="radio" name="gym" value="Có" required> Có</label>
+      <label class="opt"><input type="radio" name="gym" value="Chưa"> Chưa</label>
+      <label for="gymTime">Tập được bao lâu? (nếu đã tập)</label>
+      <select id="gymTime">
+        <option value="">Không áp dụng</option>
+        <option>Dưới nửa năm</option>
+        <option>Dưới 1 năm</option>
+        <option>Dưới 2 năm</option>
+        <option>Dưới 3 năm</option>
+      </select>
+      <label>Mục tiêu khi đến với PT</label>
+      <label class="opt"><input type="radio" name="goal" value="Tăng cân" required> Tăng cân</label>
+      <label class="opt"><input type="radio" name="goal" value="Tăng cơ"> Tăng cơ</label>
+      <label class="opt"><input type="radio" name="goal" value="Giảm mỡ"> Giảm mỡ</label>
+      <label>Tình trạng bệnh lí?</label>
+      <label class="opt"><input type="radio" name="medical" value="Không" required> Không</label>
+      <label class="opt"><input type="radio" name="medical" value="Có"> Có</label>
+      <label for="medNote">Nếu có, là gì?</label>
+      <input id="medNote">
+      <label for="sess">Có thể tập bao nhiêu buổi/tuần cùng PT?</label>
+      <select id="sess" required>
+        <option value="3">3 buổi/tuần</option>
+        <option value="4">4 buổi/tuần</option>
+        <option value="5">5 buổi/tuần</option>
+        <option value="6">6 buổi/tuần</option>
+        <option value="0">Gói không theo tuần</option>
+      </select>
+      <button class="btn" id="n2" type="button" style="margin-top:18px">TIẾP TỤC</button>
+    </div>
+
+    <div class="step" data-step="3" hidden>
+      <h3>HỢP ĐỒNG HUẤN LUYỆN VIÊN CÁ NHÂN</h3>
+      <label for="address">Địa chỉ</label>
+      <input id="address" required>
+      <label for="emergency">Số điện thoại khẩn cấp</label>
+      <input id="emergency" type="tel" required pattern="[0-9 .]{9,14}">
+      <label for="start">Ngày bắt đầu tập</label>
+      <input id="start" type="date" required>
+      <label>Điều khoản chính</label>
+      <ol class="terms">
+        <li>Hợp đồng có hiệu lực khi đã thanh toán đủ (hoặc theo đợt) và có chữ ký của huấn luyện viên và khách hàng.</li>
+        <li>Khách hàng ký xác nhận cho mỗi buổi tập vào thời điểm tập luyện.</li>
+        <li>Nghỉ tập phải báo trước 24 giờ cho huấn luyện viên; nếu không sẽ tính phí buổi tập đó.</li>
+        <li>Gói tập có hiệu lực 30 ngày. Buổi chưa tập khi hết hạn sẽ mất, không hoàn trả hoặc bảo lưu.</li>
+        <li>Không dùng tiền đăng ký PT để gia hạn hoặc thanh toán khoản chi khác.</li>
+        <li>Huấn luyện viên hướng dẫn kỹ thuật chuẩn và cá nhân hoá lịch trình, dinh dưỡng. Khách hàng xác nhận đủ sức khoẻ để tập và sẽ hỏi bác sĩ nếu có bệnh lí.</li>
+        <li>Hợp đồng lập thành 02 bản, có hiệu lực từ ngày ký hoặc ngày tập buổi đầu, tuỳ việc nào đến trước. Chỉnh sửa bằng chữ viết tay không có giá trị.</li>
+      </ol>
+      <label class="opt" style="margin:14px 0 4px"><input type="checkbox" id="agree" required> Tôi đã đọc và đồng ý toàn bộ điều khoản</label>
+      <label for="sign">Ký tên (gõ họ và tên)</label>
+      <input id="sign" required>
+      <p class="err" id="err3"></p>
+      <button class="btn" id="n3" type="button" style="margin-top:8px">KÝ VÀ TIẾP TỤC THANH TOÁN</button>
+    </div>
+
+    <div class="step" data-step="4" hidden>
+      <h3>THANH TOÁN</h3>
+      <p style="margin:0 0 6px"><b id="pkgName"></b></p>
+      <img class="qr" id="qr" alt="Mã QR chuyển khoản" onerror="this.onerror=null;this.src='qr-mbbank.png'">
+      <div class="bank">
+        Chủ tài khoản: <b>NGUYEN LE ANH QUOC</b><br>
+        Số tài khoản: <b>8247100449887</b><br>
+        Ngân hàng: <b>MB Bank</b><br>
+        Số tiền: <b id="amt"></b><br>
+        Nội dung: <b id="ctt"></b>
+      </div>
+      <p class="note" style="text-align:left;padding:10px 0 0">Quét mã QR, hoặc chuyển thủ công đúng số tiền và đúng nội dung để hệ thống nhận ra bạn.</p>
+      <label for="proof">Ảnh chụp màn hình chuyển khoản</label>
+      <input id="proof" type="file" accept="image/*">
+      <p class="err" id="err4"></p>
+      <button class="btn" id="n4" type="button" style="margin-top:8px">GỬI ẢNH XÁC NHẬN</button>
+      <button class="btn line" id="skip4" type="button" style="margin-top:10px">TÔI SẼ GỬI ẢNH SAU</button>
+    </div>
+
+    <div class="step" data-step="5" hidden>
+      <h3>ĐÃ NHẬN ĐĂNG KÝ</h3>
+      <p>Cảm ơn bạn! Anh Quốc sẽ liên hệ xác nhận qua Zalo sớm nhất.</p>
+      <button class="btn" id="done" type="button" style="margin-top:14px">ĐÓNG</button>
+    </div>
+  </div>
 </div>
-</main>
 
 <script>
-const API='https://script.google.com/macros/s/AKfycbyTRuPVloE4stQcWqbX9esA_P5YKs_BW0-UcXZJak3rF10vEUqOiTSh5TcmJZL0hZDV/exec';
-const BANK={stk:'8247100449887',ten:'NGUYEN LE ANH QUOC',nh:'MBBank'};
-const P={
-  b1:['Buổi lẻ 60 phút',250000,'không đăng ký gói dài hạn'],
-  o12:['3 buổi / tuần',2400000,'12 buổi / tháng'],
-  o16:['4 buổi / tuần',3200000,'16 buổi / tháng'],
-  o20:['5 buổi / tuần',4000000,'20 buổi / tháng'],
-  o24:['6 buổi / tuần',4800000,'24 buổi / tháng'],
-  on:['PT Online 1 năm',6000000,'lộ trình cá nhân hoá'],
-  xb:['Xoa bóp basic',1000000,'1 gói toàn diện']};
-const $=s=>document.querySelector(s);
-const E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const vnd=n=>Number(n).toLocaleString('vi-VN')+'đ';
-let goi='o12', don=null;
-try{don=JSON.parse(localStorage.getItem('don'))}catch{}
+const SCRIPT_URL = 'PASTE_APPS_SCRIPT_URL_HERE';
+const BANK = {bin: 'MB', acc: '8247100449887', name: 'NGUYEN LE ANH QUOC'};
+const PKG = {
+  PT3: ['PT Offline 3 buổi/tuần (12 buổi/tháng)', 2400000, 3],
+  PT4: ['PT Offline 4 buổi/tuần (16 buổi/tháng)', 3200000, 4],
+  PT5: ['PT Offline 5 buổi/tuần (20 buổi/tháng)', 4000000, 5],
+  PT6: ['PT Offline 6 buổi/tuần (24 buổi/tháng)', 4800000, 6],
+  LE: ['Buổi lẻ 60 phút (không đăng ký dài hạn)', 250000, 0],
+  ON: ['PT Online 1 năm', 6000000, 0],
+  XB: ['Xoa bóp basic (gói toàn diện)', 1000000, 0]
+};
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const v = id => $('#' + id).value.trim();
+const clean = s => String(s).replace(/\D/g, '');
+const vnd = n => n.toLocaleString('vi-VN') + 'đ';
+const post = d => fetch(SCRIPT_URL, {method: 'POST', body: JSON.stringify(d)}).then(r => r.json());
+const toB64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(f); });
+let reg = {};
 
-function card(k){const[t,g,n]=P[k];
-  return `<div class="goi${k==='b1'?' le':''}"><b>${t}</b><strong>${(g/1000).toLocaleString('vi-VN')}K${k==='b1'?' / buổi':''}</strong><small>${n}</small><button data-g="${k}">Đăng ký</button></div>`}
-$('#goff').innerHTML=['b1','o12','o16','o20','o24'].map(card).join('');
-$('#gon').innerHTML=card('on');
-$('#gxb').innerHTML=card('xb');
+$('#pkg').innerHTML = '<option value="">-- Chọn gói --</option>' + Object.entries(PKG).map(([k, p]) => `<option value="${k}">${p[0]}: ${vnd(p[1])}</option>`).join('');
 
-async function post(d){const r=await fetch(API,{method:'POST',body:JSON.stringify(d)});return r.json()}
-async function get(q){const r=await fetch(API+'?'+new URLSearchParams(q));return r.json()}
+function go(n) { $$('.step').forEach(s => s.hidden = s.dataset.step != n); }
+function ok(n) { return $$(`.step[data-step="${n}"] input, .step[data-step="${n}"] select, .step[data-step="${n}"] textarea`).every(e => e.reportValidity()); }
+function openReg(k) { $('#pkg').value = k || ''; go(1); $('#modal').hidden = false; document.body.style.overflow = 'hidden'; }
+function closeReg() { $('#modal').hidden = true; document.body.style.overflow = ''; }
 
-const HD=(ten,sdt,g)=>`HỢP ĐỒNG HUẤN LUYỆN CÁ NHÂN
-Bên A (PT): Nguyễn Lê Anh Quốc - SĐT 039.2009.171
-Bên B (học viên): ${ten||'........'} - SĐT: ${sdt||'........'}
-Dịch vụ: ${g}
-1. Buổi tập 60 phút. Đổi hoặc hủy lịch cần báo trước ít nhất 4 giờ, nếu không sẽ tính 1 buổi.
-2. Học phí đã đóng không hoàn lại, trừ trường hợp PT không thể tiếp tục.
-3. Học viên khai đúng tình trạng sức khỏe và ngưng tập ngay nếu thấy bất thường.
-4. Gói buổi theo tháng chỉ dùng trong tháng đó.
-5. PT ghi nhận ngày và số phút từng buổi tập.`;
+document.addEventListener('click', e => { const b = e.target.closest('[data-pkg]'); if (b) openReg(b.dataset.pkg); });
+$('#closeReg').onclick = closeReg;
+$('#done').onclick = closeReg;
+$('#n1').onclick = () => { if (ok(1)) { $('#sess').value = PKG[v('pkg')][2] || '0'; go(2); } };
+$('#n2').onclick = () => { if (ok(2)) go(3); };
 
-function hopdong(){
-  const f=$('#f');
-  $('#dkt').textContent='Gói đã chọn: '+P[goi][0]+' - '+vnd(P[goi][1]);
-  $('#hd').textContent=HD(f.ten.value,f.sdt.value,P[goi][0]+' - '+vnd(P[goi][1]));
-}
-$('#f').oninput=hopdong;
-
-$('#f').onsubmit=async e=>{
-  e.preventDefault();
-  const btn=e.submitter, fd=new FormData(e.target), o=Object.fromEntries(fd);
-  o['Mục tiêu']=fd.getAll('Mục tiêu').join(', ');
-  const survey={};
-  for(const[k,v]of Object.entries(o))if(!['ten','sdt','mail','ky'].includes(k))survey[k]=v;
-  btn.disabled=true;
-  try{
-    const r=await post({type:'register',goi,name:o.ten,phone:o.sdt,email:o.mail,survey,
-      contract:{ky:o.ky,goi:P[goi][0]+' - '+vnd(P[goi][1]),ngay:new Date().toLocaleDateString('vi-VN')}});
-    if(!r.ok)throw Error(r.msg||'Không đăng ký được');
-    don={code:r.code,sdt:o.sdt,tien:P[goi][1]};
-    try{localStorage.setItem('don',JSON.stringify(don))}catch{}
-    location.hash='thanhtoan';
-  }catch(x){alert(x.message)}
-  btn.disabled=false;
+$('#n3').onclick = async () => {
+  if (!ok(3)) return;
+  const radio = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
+  reg = {
+    type: 'register', name: v('name'), phone: clean(v('phone')), email: v('email'), pkg: v('pkg'),
+    survey: {birth: v('birth'), gender: radio('gender'), job: v('job'), routine: v('routine'), gym: radio('gym'), gymTime: v('gymTime'), goal: radio('goal'), medical: radio('medical'), medicalNote: v('medNote'), sessions: v('sess')},
+    contract: {code: 'KH' + Date.now().toString(36).toUpperCase(), address: v('address'), emergency: clean(v('emergency')), start: v('start'), signature: v('sign')}
+  };
+  $('#n3').disabled = true;
+  const res = await post(reg).catch(() => null);
+  $('#n3').disabled = false;
+  if (res && res.ok) { showPay(); go(4); }
+  else $('#err3').textContent = 'Chưa gửi được đăng ký. Bạn thử lại nhé, hoặc nhắn Zalo 039.2009.171.';
 };
 
-function thanhtoan(){
-  if(!don){location.hash='dangky';return}
-  const qr=`https://img.vietqr.io/image/MB-${BANK.stk}-compact2.png?amount=${don.tien}&addInfo=${encodeURIComponent(don.code)}&accountName=${encodeURIComponent(BANK.ten)}`;
-  $('#pay').innerHTML=`<div class="info"><img class="qr" src="${qr}" alt="Mã QR chuyển khoản">
-<p>Ngân hàng: <b>${BANK.nh}</b></p>
-<p>Chủ tài khoản: <b>${BANK.ten}</b></p>
-<p>Số tài khoản: <b>${BANK.stk}</b> <button class="btn" data-copy="${BANK.stk}">Sao chép</button></p>
-<p>Số tiền: <b>${vnd(don.tien)}</b></p>
-<p>Nội dung: <b>${E(don.code)}</b> <button class="btn" data-copy="${E(don.code)}">Sao chép</button></p>
-<p>Quét QR là đủ số tiền và nội dung. Nếu chuyển tay, hãy ghi đúng nội dung để hệ thống nhận ra bạn.</p></div>`;
+function showPay() {
+  const [name, amt] = PKG[reg.pkg];
+  const content = 'AQ' + reg.phone;
+  $('#pkgName').textContent = name;
+  $('#amt').textContent = vnd(amt);
+  $('#ctt').textContent = content;
+  $('#qr').src = `https://img.vietqr.io/image/${BANK.bin}-${BANK.acc}-compact2.png?amount=${amt}&addInfo=${encodeURIComponent(content)}&accountName=${encodeURIComponent(BANK.name)}`;
 }
 
-$('#anh').onchange=async e=>{
-  const f=e.target.files[0];
-  if(!f||!don)return;
-  $('#tts').textContent='Đang gửi ảnh...';
-  try{
-    const bmp=await createImageBitmap(f), k=Math.min(1,900/bmp.width), c=document.createElement('canvas');
-    c.width=bmp.width*k; c.height=bmp.height*k;
-    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
-    const data=c.toDataURL('image/jpeg',.75).split(',')[1];
-    const r=await post({type:'proof',phone:don.sdt,mime:'image/jpeg',filename:don.code+'.jpg',data});
-    $('#tts').textContent=r.ok?'Đã gửi ảnh. Anh Quốc sẽ kiểm tra và xác nhận.':'Không gửi được: '+(r.msg||'');
-  }catch(x){$('#tts').textContent='Không gửi được ảnh, vui lòng thử lại.'}
+$('#n4').onclick = async () => {
+  const f = $('#proof').files[0];
+  if (!f) { $('#err4').textContent = 'Bạn chọn ảnh chụp màn hình trước nhé.'; return; }
+  if (f.size > 3e6) { $('#err4').textContent = 'Ảnh trên 3MB. Bạn chụp lại hoặc gửi qua Zalo nhé.'; return; }
+  $('#n4').disabled = true;
+  const res = await post({type: 'proof', phone: reg.phone, name: reg.name, filename: f.name, mime: f.type || 'image/jpeg', data: await toB64(f)}).catch(() => null);
+  $('#n4').disabled = false;
+  if (res && res.ok) go(5); else $('#err4').textContent = 'Chưa gửi được ảnh. Bạn thử lại nhé.';
 };
+$('#skip4').onclick = () => go(5);
 
-$('#ft').onsubmit=async e=>{
+$('#ciDate').value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+$('#ci').onsubmit = async e => {
   e.preventDefault();
-  const sdt=new FormData(e.target).get('sdt');
-  try{
-    const r=await get({phone:sdt});
-    $('#kq').innerHTML=r.found
-      ?`<div class="info"><p>Gói: <b>${E(r.pkg)}</b></p><p>Đã nhận: <b>${vnd(r.paid)}</b> / ${vnd(r.price)}</p>
-<p>Trạng thái: <b>${E(r.status)}</b></p><p>Đã tập: <b>${r.checkins.length}</b> buổi</p>
-${r.checkins.map(c=>`<p>${E(c.date)} - ${E(c.minutes)} phút</p>`).join('')}</div>`
-      :'<p>Số điện thoại chưa đăng ký.</p>';
-  }catch(x){$('#kq').textContent='Không kết nối được máy chủ'}
+  const res = await post({type: 'checkin', phone: clean(v('ciPhone')), date: v('ciDate'), minutes: v('ciMin')}).catch(() => null);
+  $('#ciMsg').textContent = res && res.ok ? 'Đã ghi nhận buổi tập. Cảm ơn bạn!' : (res && res.msg) || 'Chưa ghi nhận được, bạn thử lại nhé.';
 };
-
-$('#fp').onsubmit=async e=>{
+$('#lk').onsubmit = async e => {
   e.preventDefault();
-  const f=Object.fromEntries(new FormData(e.target));
-  try{
-    const r=await post({type:'checkin',tok:f.tok,phone:f.sdt,date:f.date,minutes:f.minutes});
-    $('#pt').textContent=r.ok?'Đã ghi nhận buổi tập.':(r.msg||'Không ghi nhận được');
-  }catch(x){$('#pt').textContent='Không kết nối được máy chủ'}
+  const r = await fetch(`${SCRIPT_URL}?phone=${clean(v('lkPhone'))}`).then(x => x.json()).catch(() => null);
+  $('#lkOut').textContent = !r ? 'Chưa tra cứu được, bạn thử lại nhé.'
+    : !r.found ? 'Số này chưa đăng ký.'
+    : `Gói: ${(PKG[r.pkg] || [r.pkg])[0]}. ${r.paid ? 'Đã nhận chuyển khoản.' : 'Chưa thấy chuyển khoản, nhắn Zalo để được xác nhận.'} Đã điểm danh: ${r.checkins} buổi.`;
 };
 
-document.addEventListener('click',e=>{
-  const g=e.target.closest('[data-g]'), c=e.target.closest('[data-copy]');
-  if(g){
-    goi=g.dataset.g;
-    const w={o12:'3b/tuần',o16:'4b/tuần',o20:'5b/tuần',o24:'6b/tuần'}[goi];
-    if(w)$('[name="Buổi/tuần"]').value=w;
-    location.hash='dangky';route();
-  }
-  if(c){navigator.clipboard?.writeText(c.dataset.copy);c.textContent='Đã sao chép'}
-});
+$('#burger').onclick = () => $('#menu').classList.add('open');
+$('#closeMenu').onclick = () => $('#menu').classList.remove('open');
+$$('#menu a').forEach(a => a.onclick = () => $('#menu').classList.remove('open'));
 
-const VIEW={dangky:'dk',thanhtoan:'tt',tracuu:'tc'};
-function route(){
-  const h=location.hash.slice(1), v=VIEW[h]||'home';
-  document.querySelectorAll('.v').forEach(x=>x.classList.toggle('on',x.id===v));
-  if(v==='dk')hopdong();
-  if(v==='tt')thanhtoan();
-  if(v==='home'&&h)document.getElementById(h)?.scrollIntoView();else scrollTo(0,0);
+// Hiệu ứng theo mùa, đổi tự động theo tháng. Sửa MAP nếu muốn đổi.
+const MAP = {1:'petal',2:'petal',3:'petal',4:'sun',5:'sun',6:'sun',7:'wind',8:'wind',9:'wind',10:'snow',11:'snow',12:'snow'};
+const ICON = {petal: '🌸', snow: '❄', wind: '🍂'};
+const fx = $('#fx'), kind = MAP[new Date().getMonth() + 1];
+if (kind === 'sun') fx.innerHTML = '<i class="sun"></i>';
+else for (let i = 0; i < 26; i++) {
+  const s = document.createElement('span');
+  s.className = 'fx';
+  s.textContent = ICON[kind];
+  s.style.left = Math.random() * 100 + '%';
+  s.style.fontSize = (12 + Math.random() * 12) + 'px';
+  s.style.animationDuration = (9 + Math.random() * 9) + 's';
+  s.style.animationDelay = (-Math.random() * 15) + 's';
+  if (kind === 'wind') s.style.setProperty('--dx', '70vw');
+  fx.appendChild(s);
 }
-onhashchange=route;
-
-const m=new Date().getMonth()+1;
-const[ico,sun,wind]=m>=2&&m<=4?['🌸',0,0]:m>=5&&m<=7?['🍃',1,1]:m>=8&&m<=10?['🍂',0,1]:['❄️',0,0];
-$('#fx').innerHTML=(sun?'<i style="top:60px;right:10px;font-size:40px;opacity:1;animation:none">☀️</i>':'')+
-  Array.from({length:16},()=>`<i class="${wind?'wind':''}" style="${wind?'top':'left'}:${Math.random()*95}%;font-size:18px;animation-duration:${8+Math.random()*9}s;animation-delay:-${Math.random()*15}s">${ico}</i>`).join('');
-
-if(!API)$('#demo').hidden=false;
-route();
 </script>
 </body>
 </html>
