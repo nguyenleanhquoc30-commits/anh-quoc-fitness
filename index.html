@@ -143,6 +143,8 @@ input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid va
     <form id="lk">
       <label for="lkPhone">Số điện thoại đã đăng ký</label>
       <input id="lkPhone" type="tel" required pattern="[0-9 .]{9,14}">
+      <input id="lkWebsite" name="website" tabindex="-1" autocomplete="off" style="display:none">
+      <div id="tsLk" style="margin-top:12px"></div>
       <button class="btn line" style="margin-top:12px">TRA CỨU</button>
     </form>
     <p class="note" id="lkOut" style="text-align:left;padding:0;margin-top:10px"></p>
@@ -157,6 +159,8 @@ input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid va
       <input id="ciDate" type="date" required>
       <label for="ciMin">Số phút tập</label>
       <input id="ciMin" type="number" min="1" max="300" required>
+      <input id="ciWebsite" name="website" tabindex="-1" autocomplete="off" style="display:none">
+      <div id="tsCi" style="margin-top:12px"></div>
       <button class="btn" style="margin-top:14px">GHI NHẬN BUỔI TẬP</button>
     </form>
     <p class="note" id="ciMsg" style="text-align:left;padding:0;margin-top:10px"></p>
@@ -189,6 +193,7 @@ input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid va
       <input id="email" type="email" required>
       <label for="pkg">Gói đăng ký</label>
       <select id="pkg" required></select>
+      <input id="website" name="website" tabindex="-1" autocomplete="off" style="display:none">
       <button class="btn" id="n1" type="button" style="margin-top:18px">TIẾP TỤC</button>
     </div>
 
@@ -256,6 +261,7 @@ input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid va
       <label for="sign">Ký tên (gõ họ và tên)</label>
       <input id="sign" required>
       <p class="err" id="err3"></p>
+      <div id="tsReg" style="margin:12px 0"></div>
       <button class="btn" id="n3" type="button" style="margin-top:8px">KÝ VÀ TIẾP TỤC THANH TOÁN</button>
     </div>
 
@@ -288,6 +294,7 @@ input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid va
 
 <script>
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzEECZbQQrM9h8EyGI-lKdnFHJNYlsIYHFXTdUe7VyymuiV6gVYG6_2B7I_ZMNOU5kj/exec';
+const SITEKEY = '0x4AAAAAAAG6SdwVl1Uh4yCy8';
 const BANK = {bin: 'MB', acc: '8247100449887', name: 'NGUYEN LE ANH QUOC'};
 const PKG = {
   PT3: ['PT Offline 3 buổi/tuần (12 buổi/tháng)', 2400000, 3],
@@ -307,9 +314,19 @@ const post = d => fetch(SCRIPT_URL, {method: 'POST', body: JSON.stringify(d)}).t
 const toB64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(f); });
 let reg = {};
 
+// Turnstile: widget id từ turnstile.render()
+let tsLk, tsCi, tsReg;
+function tsReady() {
+  tsLk = turnstile.render('#tsLk', {sitekey: SITEKEY});
+  tsCi = turnstile.render('#tsCi', {sitekey: SITEKEY});
+}
+
 $('#pkg').innerHTML = '<option value="">-- Chọn gói --</option>' + Object.entries(PKG).map(([k, p]) => `<option value="${k}">${p[0]}: ${vnd(p[1])}</option>`).join('');
 
-function go(n) { $$('.step').forEach(s => s.hidden = s.dataset.step != n); }
+function go(n) {
+  $$('.step').forEach(s => s.hidden = s.dataset.step != n);
+  if (n == 3 && tsReg === undefined && window.turnstile) tsReg = turnstile.render('#tsReg', {sitekey: SITEKEY});
+}
 function ok(n) { return $$(`.step[data-step="${n}"] input, .step[data-step="${n}"] select, .step[data-step="${n}"] textarea`).every(e => e.reportValidity()); }
 function openReg(k) { $('#pkg').value = k || ''; go(1); $('#modal').hidden = false; document.body.style.overflow = 'hidden'; }
 function closeReg() { $('#modal').hidden = true; document.body.style.overflow = ''; }
@@ -322,17 +339,22 @@ $('#n2').onclick = () => { if (ok(2)) go(3); };
 
 $('#n3').onclick = async () => {
   if (!ok(3)) return;
+  if (!window.turnstile || tsReg === undefined) { $('#err3').textContent = 'Xác minh chưa tải xong, bạn thử lại sau vài giây.'; return; }
+  const tok = turnstile.getResponse(tsReg);
+  if (!tok) { $('#err3').textContent = 'Bạn xác minh giúp mình ô bên dưới nhé.'; return; }
   const radio = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
   reg = {
     type: 'register', name: v('name'), phone: clean(v('phone')), email: v('email'), pkg: v('pkg'),
+    website: v('website'), turnstile: tok,
     survey: {birth: v('birth'), gender: radio('gender'), job: v('job'), routine: v('routine'), gym: radio('gym'), gymTime: v('gymTime'), goal: radio('goal'), medical: radio('medical'), medicalNote: v('medNote'), sessions: v('sess')},
     contract: {code: 'KH' + Date.now().toString(36).toUpperCase(), address: v('address'), emergency: clean(v('emergency')), start: v('start'), signature: v('sign')}
   };
   $('#n3').disabled = true;
   const res = await post(reg).catch(() => null);
   $('#n3').disabled = false;
+  turnstile.reset(tsReg);
   if (res && res.ok) { showPay(); go(4); }
-  else $('#err3').textContent = 'Chưa gửi được đăng ký. Bạn thử lại nhé, hoặc nhắn Zalo 039.2009.171.';
+  else $('#err3').textContent = (res && res.msg) || 'Chưa gửi được đăng ký. Bạn thử lại nhé, hoặc nhắn Zalo 039.2009.171.';
 };
 
 function showPay() {
@@ -351,19 +373,26 @@ $('#n4').onclick = async () => {
   $('#n4').disabled = true;
   const res = await post({type: 'proof', phone: reg.phone, name: reg.name, filename: f.name, mime: f.type || 'image/jpeg', data: await toB64(f)}).catch(() => null);
   $('#n4').disabled = false;
-  if (res && res.ok) go(5); else $('#err4').textContent = 'Chưa gửi được ảnh. Bạn thử lại nhé.';
+  if (res && res.ok) go(5); else $('#err4').textContent = (res && res.msg) || 'Chưa gửi được ảnh. Bạn thử lại nhé.';
 };
 $('#skip4').onclick = () => go(5);
 
 $('#ciDate').value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 $('#ci').onsubmit = async e => {
   e.preventDefault();
-  const res = await post({type: 'checkin', phone: clean(v('ciPhone')), date: v('ciDate'), minutes: v('ciMin')}).catch(() => null);
+  const tok = window.turnstile && tsCi !== undefined ? turnstile.getResponse(tsCi) : '';
+  if (!tok) { $('#ciMsg').textContent = 'Bạn xác minh giúp mình ô bên dưới trước nhé.'; return; }
+  const res = await post({type: 'checkin', phone: clean(v('ciPhone')), date: v('ciDate'), minutes: v('ciMin'), website: v('ciWebsite'), turnstile: tok}).catch(() => null);
+  turnstile.reset(tsCi);
   $('#ciMsg').textContent = res && res.ok ? 'Đã ghi nhận buổi tập. Cảm ơn bạn!' : (res && res.msg) || 'Chưa ghi nhận được, bạn thử lại nhé.';
 };
 $('#lk').onsubmit = async e => {
   e.preventDefault();
-  const r = await fetch(`${SCRIPT_URL}?phone=${clean(v('lkPhone'))}`).then(x => x.json()).catch(() => null);
+  const tok = window.turnstile && tsLk !== undefined ? turnstile.getResponse(tsLk) : '';
+  if (!tok) { $('#lkOut').textContent = 'Bạn xác minh giúp mình ô bên dưới trước nhé.'; return; }
+  const url = `${SCRIPT_URL}?phone=${clean(v('lkPhone'))}&website=${encodeURIComponent(v('lkWebsite'))}&turnstile=${encodeURIComponent(tok)}`;
+  const r = await fetch(url).then(x => x.json()).catch(() => null);
+  turnstile.reset(tsLk);
   $('#lkOut').textContent = !r ? 'Chưa tra cứu được, bạn thử lại nhé.'
     : !r.found ? 'Số này chưa đăng ký.'
     : `Gói: ${(PKG[r.pkg] || [r.pkg])[0]}. ${r.paid ? 'Đã nhận chuyển khoản.' : 'Chưa thấy chuyển khoản, nhắn Zalo để được xác nhận.'} Đã điểm danh: ${r.checkins} buổi.`;
@@ -390,5 +419,6 @@ else for (let i = 0; i < 26; i++) {
   fx.appendChild(s);
 }
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=tsReady&render=explicit" async defer></script>
 </body>
 </html>
