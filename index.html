@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Anh Quốc Fitness - Pro Personal Trainer. Đăng ký PT Offline, PT Online, xoa bóp.">
+<meta name="description" content="Anh Quốc Fitness - Pro Personal Trainer. Đăng ký PT Offline, PT Online, xoa bóp, lịch tập và tính TDEE.">
 <title>Anh Quốc Fitness | Pro Personal Trainer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;900&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@ header{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;displa
 .burger span{width:22px;height:3px;background:#fff;border-radius:2px}
 .menu{position:fixed;inset:0;z-index:30;background:var(--deep);display:none;flex-direction:column;justify-content:center;align-items:center}
 .menu.open{display:flex}
-.menu a{width:min(84%,360px);text-align:center;color:#fff;text-decoration:none;font-weight:900;font-size:clamp(17px,5vw,21px);letter-spacing:.03em;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.menu a{width:min(84%,360px);text-align:center;color:#fff;text-decoration:none;font-weight:900;font-size:clamp(16px,4.5vw,21px);letter-spacing:.03em;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.2)}
 .menu a:hover{color:var(--gold)}
 .menu .x{position:absolute;top:12px;right:14px;width:48px;height:48px;border:2px solid #fff;border-radius:10px;background:none;color:#fff;font-size:20px;cursor:pointer}
 .hero{position:relative;z-index:1;background:linear-gradient(160deg,var(--navy),var(--deep));color:#fff;text-align:center;padding:56px 18px 60px}
@@ -32,13 +32,14 @@ h2::after{content:"";display:block;width:56px;height:4px;background:var(--gold);
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 @media (max-width:360px){.grid{grid-template-columns:1fr}}
 .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(11,42,91,.12);display:flex;flex-direction:column}
-.top{background:var(--navy);color:#fff;text-align:center;font-weight:900;padding:12px 8px;font-size:15px}
+.top{background:var(--navy);color:#fff;text-align:center;font-weight:900;padding:12px 8px;font-size:14px;line-height:1.35}
 .price{font-size:clamp(17px,5vw,22px);font-weight:900;color:var(--navy);text-align:center;padding:14px 8px 2px}
 .note{font-size:13px;color:#4f607e;text-align:center;padding:0 12px 12px;margin:0}
 .card .btn{margin:auto 14px 14px;width:auto}
 .wide{grid-column:1/-1}
 .btn{display:block;width:100%;border:0;border-radius:12px;background:var(--gold);color:var(--navy);font:inherit;font-weight:900;font-size:17px;letter-spacing:.06em;padding:14px;cursor:pointer;text-align:center;text-decoration:none}
 .btn.line{background:var(--navy);color:#fff}
+.btn.soft{background:#e9eef7;color:var(--navy)}
 .btn:disabled{opacity:.6;cursor:wait}
 .info{background:#fff;border-radius:14px;padding:16px 18px;margin-bottom:14px;border-left:6px solid var(--gold);box-shadow:0 2px 10px rgba(11,42,91,.08)}
 .info h3,.box h3{margin:0 0 6px;font-weight:900;color:var(--navy);font-size:18px}
@@ -64,6 +65,34 @@ input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid va
 .sun{position:absolute;inset:-20%;background:radial-gradient(circle at 80% 4%,rgba(255,206,90,.45),transparent 55%);animation:glow 7s ease-in-out infinite}
 @keyframes glow{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.fx,.sun{animation:none}.fx{display:none}}
+
+/* Bổ sung đồng bộ giao diện cho TDEE và Lịch tập */
+.macro-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:480px){.macro-row{grid-template-columns:1fr}}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.preset-row .btn{width:auto;padding:8px 12px;font-size:13px}
+.res-box{background:#f2f5fb;border-radius:12px;padding:14px;margin-top:14px;border-left:6px solid var(--gold)}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:420px){.res-grid{grid-template-columns:1fr}}
+.res-item{background:#fff;border-radius:10px;padding:10px 12px;font-size:14px}
+.res-item b{display:block;font-size:20px;color:var(--navy)}
+.day-card{background:#fff;border-radius:14px;padding:14px;margin-top:12px;box-shadow:0 2px 10px rgba(11,42,91,.08);border-left:6px solid var(--gold)}
+.day-card h4{margin:0 0 10px;color:var(--navy);font-size:17px;border-bottom:2px solid var(--line);padding-bottom:6px}
+.ex-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed #dbe3f0;font-size:14px}
+.ex-row:last-child{border-bottom:0}
+.ex-meta{font-weight:700;color:var(--navy);white-space:nowrap}
+.ex-btn{border:0;background:var(--navy);color:#fff;border-radius:8px;padding:7px 11px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ex-btn:disabled{background:#b9c4d8;cursor:not-allowed}
+.order-box{background:#f2f5fb;border-radius:12px;padding:12px 14px;margin:12px 0;border-left:6px solid var(--gold)}
+.order-code{font-size:22px;font-weight:900;color:var(--navy);letter-spacing:.05em}
+
+/* Trình xem video bảo mật */
+.vid-wrap{position:relative;width:100%;padding-top:56.25%;background:#071d42;border-radius:12px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.vid-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid-watermark{position:absolute;inset:0;pointer-events:none;z-index:3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vid-watermark span{font-size:14px;font-weight:900;color:rgba(255,255,255,.28);transform:rotate(-25deg);white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.5);letter-spacing:.05em}
+.vid-lock{position:absolute;inset:0;z-index:4;background:rgba(7,29,66,.94);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;font-weight:900}
+.vid-wrap.locked .vid-lock{display:flex}
 </style>
 </head>
 <body>
@@ -77,6 +106,8 @@ input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid va
 <nav class="menu" id="menu">
   <button class="x" id="closeMenu" aria-label="Đóng menu">✕</button>
   <a href="#lien-he">LIÊN HỆ</a>
+  <a href="#lich-tap">LỊCH TẬP</a>
+  <a href="#tdee">TÍNH TDEE</a>
   <a href="#gia-pt">GIÁ PT ON - OFF</a>
   <a href="#biet-them">BIẾT THÊM VỀ PT</a>
   <a href="#xoa-bop">GIÁ XOA BÓP - TRA CỨU</a>
@@ -88,6 +119,86 @@ input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid va
   <p>PRO PERSONAL TRAINER</p>
   <button class="btn" data-pkg="" style="max-width:340px;margin:0 auto">ĐĂNG KÝ NGAY</button>
 </div>
+
+<!-- ================= LỊCH TẬP TRẢ PHÍ ================= -->
+<section id="lich-tap">
+  <h2>LỊCH TẬP CÁ NHÂN HOÁ</h2>
+  <p class="note" style="margin:-10px 0 18px">Mua riêng từng lịch · 500.000đ / lịch · Sở hữu vĩnh viễn · Có video hướng dẫn chi tiết</p>
+  <div class="grid">
+    <div class="card"><div class="top">6 BUỔI / TUẦN<br>Push – Pull – Leg</div><div class="price">500.000đ</div><p class="note">Vĩnh viễn · Full Body 6 ngày</p><button class="btn" data-pkg="PLAN1">MUA LỊCH TẬP</button></div>
+    <div class="card"><div class="top">5 BUỔI / TUẦN<br>Push – Pull – Leg – Upper – Lower</div><div class="price">500.000đ</div><p class="note">Vĩnh viễn · 5 ngày / tuần</p><button class="btn" data-pkg="PLAN2">MUA LỊCH TẬP</button></div>
+    <div class="card"><div class="top">3 BUỔI / TUẦN<br>Full Body T2 - 4 - 6</div><div class="price">500.000đ</div><p class="note">Vĩnh viễn · 3 ngày / tuần</p><button class="btn" data-pkg="PLAN3">MUA LỊCH TẬP</button></div>
+    <div class="card"><div class="top">4 BUỔI / TUẦN<br>Upper – Lower</div><div class="price">500.000đ</div><p class="note">Vĩnh viễn · 4 ngày / tuần</p><button class="btn" data-pkg="PLAN4">MUA LỊCH TẬP</button></div>
+    <div class="card"><div class="top">5 BUỔI / TUẦN<br>5-Day Bro Split</div><div class="price">500.000đ</div><p class="note">Vĩnh viễn · 1 nhóm cơ / ngày</p><button class="btn" data-pkg="PLAN5">MUA LỊCH TẬP</button></div>
+    <div class="card"><div class="top">6 BUỔI / TUẦN<br>Full Body (6 buổi/tuần)</div><div class="price">500.000đ</div><p class="note">Vĩnh viễn · 6 ngày / tuần</p><button class="btn" data-pkg="PLAN6">MUA LỊCH TẬP</button></div>
+  </div>
+
+  <div class="box" id="xem-lich-tap">
+    <h3>Đã mua lịch tập? Vào xem tại đây</h3>
+    <p class="note" style="text-align:left;padding:0 0 8px">Nhập đúng Email và Mã đơn (VD: KH...) đã nhận sau khi đăng ký và thanh toán. Hệ thống kiểm tra thanh toán mới mở lịch tập và video.</p>
+    <form id="planLoginForm">
+      <label for="plEmail">Email đã mua</label>
+      <input id="plEmail" type="email" required placeholder="email@example.com">
+      <label for="plCode">Mã đơn (Order Code)</label>
+      <input id="plCode" required placeholder="KHXXXXXX" style="text-transform:uppercase">
+      <button class="btn" type="submit" style="margin-top:14px">MỞ LỊCH TẬP CỦA TÔI</button>
+    </form>
+    <p class="err" id="plErr"></p>
+    <div id="planResult" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<!-- ================= TÍNH TDEE + MACRO (MIỄN PHÍ) ================= -->
+<section id="tdee">
+  <h2>TÍNH TDEE &amp; MACRO (MIỄN PHÍ)</h2>
+  <div class="box" style="margin-top:0">
+    <form id="tdeeForm">
+      <label>Giới tính</label>
+      <label class="opt"><input type="radio" name="tGender" value="Nam" checked> Nam</label>
+      <label class="opt"><input type="radio" name="tGender" value="Nữ"> Nữ</label>
+
+      <div class="macro-row">
+        <div><label for="tAge">Tuổi</label><input id="tAge" type="number" min="10" max="100" value="25" required></div>
+        <div><label for="tHeight">Chiều cao (cm)</label><input id="tHeight" type="number" min="100" max="250" value="170" required></div>
+        <div><label for="tWeight">Cân nặng (kg)</label><input id="tWeight" type="number" step="0.1" min="20" max="300" value="65" required></div>
+      </div>
+
+      <label for="tAct">Mức độ vận động</label>
+      <select id="tAct" required>
+        <option value="1.2">Ít vận động (ngồi nhiều, không tập)</option>
+        <option value="1.375" selected>Vận động nhẹ (tập 1–3 buổi/tuần)</option>
+        <option value="1.55">Vận động vừa (tập 3–5 buổi/tuần)</option>
+        <option value="1.725">Vận động nặng (tập 6–7 buổi/tuần)</option>
+        <option value="1.9">Rất nặng (lao động chân tay + tập nặng)</option>
+      </select>
+
+      <label style="margin-top:16px">Chọn nhanh tỷ lệ Macro (hoặc tự nhập bên dưới)</label>
+      <div class="preset-row">
+        <button type="button" class="btn soft preset" data-c="40" data-p="40" data-f="20">4-4-2 (Cân bằng)</button>
+        <button type="button" class="btn soft preset" data-c="30" data-p="40" data-f="30">3-4-3 (Giảm mỡ)</button>
+        <button type="button" class="btn soft preset" data-c="50" data-p="30" data-f="20">5-3-2 (Tăng cân)</button>
+        <button type="button" class="btn soft preset" data-c="40" data-p="30" data-f="30">4-3-3 (Bền bỉ)</button>
+      </div>
+
+      <label>Tỷ lệ Macro (%) — khách tự nhập theo ý muốn, tổng phải = 100%</label>
+      <div class="macro-row">
+        <div><label for="pCarb">Carb (%)</label><input id="pCarb" type="number" min="0" max="100" value="40" required></div>
+        <div><label for="pPro">Protein (%)</label><input id="pPro" type="number" min="0" max="100" value="40" required></div>
+        <div><label for="pFat">Fat (%)</label><input id="pFat" type="number" min="0" max="100" value="20" required></div>
+      </div>
+      <p class="note" id="macroSumHint" style="text-align:left;padding:4px 0 0;font-weight:700"></p>
+
+      <label for="tName">Tên của bạn (không bắt buộc)</label>
+      <input id="tName" placeholder="Nguyễn Văn A">
+      <label for="tEmail">Email nhận kết quả (không bắt buộc)</label>
+      <input id="tEmail" type="email" placeholder="email@example.com">
+
+      <button class="btn" type="submit" style="margin-top:16px">TÍNH TDEE &amp; MACRO</button>
+    </form>
+    <p class="err" id="tdeeErr"></p>
+    <div id="tdeeRes"></div>
+  </div>
+</section>
 
 <section id="gia-pt">
   <h2>GIÁ PT OFFLINE</h2>
@@ -261,7 +372,6 @@ input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid va
       <label for="sign">Ký tên (gõ họ và tên)</label>
       <input id="sign" required>
       <p class="err" id="err3"></p>
-      <div id="tsReg" style="margin:12px 0"></div>
       <button class="btn" id="n3" type="button" style="margin-top:8px">KÝ VÀ TIẾP TỤC THANH TOÁN</button>
     </div>
 
@@ -279,6 +389,7 @@ input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid va
       <p class="note" style="text-align:left;padding:10px 0 0">Quét mã QR, hoặc chuyển thủ công đúng số tiền và đúng nội dung để hệ thống nhận ra bạn.</p>
       <label for="proof">Ảnh chụp màn hình chuyển khoản</label>
       <input id="proof" type="file" accept="image/*">
+      <div id="tsPay" style="margin:10px 0"></div>
       <p class="err" id="err4"></p>
       <button class="btn" id="n4" type="button" style="margin-top:8px">GỬI ẢNH XÁC NHẬN</button>
       <button class="btn line" id="skip4" type="button" style="margin-top:10px">TÔI SẼ GỬI ẢNH SAU</button>
@@ -287,8 +398,28 @@ input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid va
     <div class="step" data-step="5" hidden>
       <h3>ĐÃ NHẬN ĐĂNG KÝ</h3>
       <p>Cảm ơn bạn! Anh Quốc sẽ liên hệ xác nhận qua Zalo sớm nhất.</p>
-      <button class="btn" id="done" type="button" style="margin-top:14px">ĐÓNG</button>
+      <div class="order-box" id="orderInfoBox" style="display:none">
+        <div style="font-size:14px">Mã đơn của bạn (dùng để xem lịch tập):</div>
+        <div class="order-code" id="myOrderCode"></div>
+        <div style="font-size:13px;margin-top:6px">Tài khoản xem lịch tập: <b>Email + Mã đơn</b></div>
+      </div>
+      <button class="btn line" id="goPlanBtn" type="button" style="margin-top:8px;display:none">VÀO XEM LỊCH TẬP NGAY</button>
+      <button class="btn" id="done" type="button" style="margin-top:10px">ĐÓNG</button>
     </div>
+  </div>
+</div>
+
+<!-- Cửa sổ xem video bảo mật -->
+<div class="modal" id="vidModal" hidden>
+  <div class="sheet" style="max-width:680px">
+    <button class="close" id="closeVid" aria-label="Đóng">✕</button>
+    <h3 id="vidTitle" style="font-size:18px">VIDEO HƯỚNG DẪN</h3>
+    <div class="vid-wrap" id="vidWrap">
+      <iframe id="vidFrame" allow="autoplay; encrypted-media" allowfullscreen sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>
+      <div class="vid-watermark"><span id="vidMark"></span></div>
+      <div class="vid-lock">TẠM DỪNG VIDEO<br><span style="font-size:13px;font-weight:400;margin-top:6px">Không chuyển tab hoặc quay màn hình. Quay lại tab để xem tiếp.</span></div>
+    </div>
+    <p class="note" style="text-align:left;padding:10px 0 0">Video được bảo vệ bản quyền. Không chia sẻ tài khoản hoặc ghi màn hình dưới mọi hình thức.</p>
   </div>
 </div>
 
@@ -297,6 +428,12 @@ const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzEECZbQQrM9h8EyGI-l
 const SITEKEY = '0x4AAAAAAG73b38yuD-vh8ut';
 const BANK = {bin: 'MB', acc: '8247100449887', name: 'NGUYEN LE ANH QUOC'};
 const PKG = {
+  PLAN1: ['Lịch tập 6 buổi/tuần: Push – Pull – Leg', 500000, 6],
+  PLAN2: ['Lịch tập 5 buổi/tuần: Push – Pull – Leg – Upper – Lower', 500000, 5],
+  PLAN3: ['Lịch tập 3 buổi/tuần: Full Body T2 - 4 - 6', 500000, 3],
+  PLAN4: ['Lịch tập 4 buổi/tuần: Upper – Lower', 500000, 4],
+  PLAN5: ['Lịch tập 5 buổi/tuần: 5-Day Bro Split (1 nhóm cơ/ngày)', 500000, 5],
+  PLAN6: ['Lịch tập 6 buổi/tuần: Full Body (6 buổi/tuần)', 500000, 6],
   PT3: ['PT Offline 3 buổi/tuần (12 buổi/tháng)', 2400000, 3],
   PT4: ['PT Offline 4 buổi/tuần (16 buổi/tháng)', 3200000, 4],
   PT5: ['PT Offline 5 buổi/tuần (20 buổi/tháng)', 4000000, 5],
@@ -313,9 +450,10 @@ const vnd = n => n.toLocaleString('vi-VN') + 'đ';
 const post = d => fetch(SCRIPT_URL, {method: 'POST', body: JSON.stringify(d)}).then(r => r.json());
 const toB64 = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(f); });
 let reg = {};
+let currentViewer = {email:'', code:''};
 
-// Turnstile: widget id từ turnstile.render()
-let tsLk, tsCi, tsReg;
+// Turnstile
+let tsLk, tsCi, tsPay;
 function tsReady() {
   tsLk = turnstile.render('#tsLk', {sitekey: SITEKEY});
   tsCi = turnstile.render('#tsCi', {sitekey: SITEKEY});
@@ -325,36 +463,58 @@ $('#pkg').innerHTML = '<option value="">-- Chọn gói --</option>' + Object.ent
 
 function go(n) {
   $$('.step').forEach(s => s.hidden = s.dataset.step != n);
-  if (n == 3 && tsReg === undefined && window.turnstile) tsReg = turnstile.render('#tsReg', {sitekey: SITEKEY});
+  if (n == 4 && tsPay === undefined && window.turnstile) {
+    tsPay = turnstile.render('#tsPay', {sitekey: SITEKEY});
+  }
 }
 function ok(n) { return $$(`.step[data-step="${n}"] input, .step[data-step="${n}"] select, .step[data-step="${n}"] textarea`).every(e => e.reportValidity()); }
-function openReg(k) { $('#pkg').value = k || ''; go(1); $('#modal').hidden = false; document.body.style.overflow = 'hidden'; }
+function openReg(k) {
+  $('#pkg').value = k || '';
+  reg = {};
+  $('#orderInfoBox').style.display = 'none';
+  $('#goPlanBtn').style.display = 'none';
+  go(1);
+  $('#modal').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
 function closeReg() { $('#modal').hidden = true; document.body.style.overflow = ''; }
 
 document.addEventListener('click', e => { const b = e.target.closest('[data-pkg]'); if (b) openReg(b.dataset.pkg); });
 $('#closeReg').onclick = closeReg;
 $('#done').onclick = closeReg;
-$('#n1').onclick = () => { if (ok(1)) { $('#sess').value = PKG[v('pkg')][2] || '0'; go(2); } };
+
+$('#n1').onclick = () => {
+  if (!ok(1)) return;
+  const pkg = v('pkg');
+  const code = 'KH' + Date.now().toString(36).toUpperCase();
+  reg = {
+    name: v('name'),
+    phone: clean(v('phone')),
+    email: v('email'),
+    pkg: pkg,
+    website: v('website'),
+    orderCode: code
+  };
+  if (pkg.startsWith('PLAN')) {
+    reg.survey = {note: 'Mua lịch tập riêng'};
+    reg.contract = {code: code, start: new Date().toISOString().slice(0, 10), signature: reg.name};
+    showPay();
+    go(4);
+  } else {
+    $('#sess').value = PKG[pkg][2] || '0';
+    go(2);
+  }
+};
+
 $('#n2').onclick = () => { if (ok(2)) go(3); };
 
-$('#n3').onclick = async () => {
+$('#n3').onclick = () => {
   if (!ok(3)) return;
-  if (!window.turnstile || tsReg === undefined) { $('#err3').textContent = 'Xác minh chưa tải xong, bạn thử lại sau vài giây.'; return; }
-  const tok = turnstile.getResponse(tsReg);
-  if (!tok) { $('#err3').textContent = 'Bạn xác minh giúp mình ô bên dưới nhé.'; return; }
   const radio = n => (document.querySelector(`input[name="${n}"]:checked`) || {}).value || '';
-  reg = {
-    type: 'register', name: v('name'), phone: clean(v('phone')), email: v('email'), pkg: v('pkg'),
-    website: v('website'), turnstile: tok,
-    survey: {birth: v('birth'), gender: radio('gender'), job: v('job'), routine: v('routine'), gym: radio('gym'), gymTime: v('gymTime'), goal: radio('goal'), medical: radio('medical'), medicalNote: v('medNote'), sessions: v('sess')},
-    contract: {code: 'KH' + Date.now().toString(36).toUpperCase(), address: v('address'), emergency: clean(v('emergency')), start: v('start'), signature: v('sign')}
-  };
-  $('#n3').disabled = true;
-  const res = await post(reg).catch(() => null);
-  $('#n3').disabled = false;
-  turnstile.reset(tsReg);
-  if (res && res.ok) { showPay(); go(4); }
-  else $('#err3').textContent = (res && res.msg) || 'Chưa gửi được đăng ký. Bạn thử lại nhé, hoặc nhắn Zalo 039.2009.171.';
+  reg.survey = {birth: v('birth'), gender: radio('gender'), job: v('job'), routine: v('routine'), gym: radio('gym'), gymTime: v('gymTime'), goal: radio('goal'), medical: radio('medical'), medicalNote: v('medNote'), sessions: v('sess')};
+  reg.contract = {code: reg.orderCode, address: v('address'), emergency: clean(v('emergency')), start: v('start'), signature: v('sign')};
+  showPay();
+  go(4);
 };
 
 function showPay() {
@@ -366,17 +526,96 @@ function showPay() {
   $('#qr').src = `https://img.vietqr.io/image/${BANK.bin}-${BANK.acc}-compact2.png?amount=${amt}&addInfo=${encodeURIComponent(content)}&accountName=${encodeURIComponent(BANK.name)}`;
 }
 
-$('#n4').onclick = async () => {
+async function submitRegAndProof(includeProof) {
+  if (!window.turnstile || tsPay === undefined) {
+    $('#err4').textContent = 'Xác minh chưa tải xong, bạn thử lại sau vài giây.';
+    return;
+  }
+  const tok = turnstile.getResponse(tsPay);
+  if (!tok) {
+    $('#err4').textContent = 'Bạn xác minh giúp mình ô bên dưới nhé.';
+    return;
+  }
+  $('#err4').textContent = '';
+  $('#n4').disabled = true;
+  $('#skip4').disabled = true;
+
+  const regPayload = {
+    type: 'register',
+    name: reg.name,
+    phone: reg.phone,
+    email: reg.email,
+    pkg: reg.pkg,
+    website: reg.website,
+    turnstile: tok,
+    survey: reg.survey,
+    contract: reg.contract
+  };
+
+  const resReg = await post(regPayload).catch(() => null);
+  if (!resReg || !resReg.ok) {
+    $('#n4').disabled = false;
+    $('#skip4').disabled = false;
+    turnstile.reset(tsPay);
+    $('#err4').textContent = (resReg && resReg.msg) || 'Chưa gửi được đăng ký. Bạn thử lại nhé.';
+    return;
+  }
+
+  if (includeProof) {
+    const f = $('#proof').files[0];
+    if (f) {
+      if (f.size > 3e6) {
+        $('#n4').disabled = false;
+        $('#skip4').disabled = false;
+        $('#err4').textContent = 'Ảnh trên 3MB. Bạn chụp lại hoặc gửi qua Zalo nhé.';
+        return;
+      }
+      const resProof = await post({
+        type: 'proof',
+        phone: reg.phone,
+        name: reg.name,
+        filename: f.name,
+        mime: f.type || 'image/jpeg',
+        data: await toB64(f)
+      }).catch(() => null);
+      if (!resProof || !resProof.ok) {
+        $('#n4').disabled = false;
+        $('#skip4').disabled = false;
+        $('#err4').textContent = (resProof && resProof.msg) || 'Chưa gửi được ảnh. Bạn thử lại nhé.';
+        return;
+      }
+    }
+  }
+
+  $('#n4').disabled = false;
+  $('#skip4').disabled = false;
+  turnstile.reset(tsPay);
+  showDone();
+}
+
+$('#n4').onclick = () => {
   const f = $('#proof').files[0];
   if (!f) { $('#err4').textContent = 'Bạn chọn ảnh chụp màn hình trước nhé.'; return; }
-  if (f.size > 3e6) { $('#err4').textContent = 'Ảnh trên 3MB. Bạn chụp lại hoặc gửi qua Zalo nhé.'; return; }
-  $('#n4').disabled = true;
-  const res = await post({type: 'proof', phone: reg.phone, name: reg.name, filename: f.name, mime: f.type || 'image/jpeg', data: await toB64(f)}).catch(() => null);
-  $('#n4').disabled = false;
-  if (res && res.ok) go(5); else $('#err4').textContent = (res && res.msg) || 'Chưa gửi được ảnh. Bạn thử lại nhé.';
+  submitRegAndProof(true);
 };
-$('#skip4').onclick = () => go(5);
+$('#skip4').onclick = () => submitRegAndProof(false);
 
+function showDone() {
+  if (reg.pkg && reg.pkg.startsWith('PLAN')) {
+    $('#orderInfoBox').style.display = 'block';
+    $('#myOrderCode').textContent = reg.orderCode;
+    $('#goPlanBtn').style.display = 'block';
+    $('#goPlanBtn').onclick = () => {
+      closeReg();
+      $('#plEmail').value = reg.email;
+      $('#plCode').value = reg.orderCode;
+      document.getElementById('xem-lich-tap').scrollIntoView({behavior: 'smooth'});
+    };
+  }
+  go(5);
+}
+
+/* ================= TRA CỨU / ĐIỂM DANH ================= */
 $('#ciDate').value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 $('#ci').onsubmit = async e => {
   e.preventDefault();
@@ -398,11 +637,190 @@ $('#lk').onsubmit = async e => {
     : `Gói: ${(PKG[r.pkg] || [r.pkg])[0]}. ${r.paid ? 'Đã nhận chuyển khoản.' : 'Chưa thấy chuyển khoản, nhắn Zalo để được xác nhận.'} Đã điểm danh: ${r.checkins} buổi.`;
 };
 
+/* ================= MỞ LỊCH TẬP BẰNG EMAIL + MÃ ĐƠN ================= */
+$('#planLoginForm').onsubmit = async e => {
+  e.preventDefault();
+  $('#plErr').textContent = '';
+  $('#planResult').innerHTML = '';
+  const email = v('plEmail').toLowerCase();
+  const code = v('plCode').toUpperCase();
+  const btn = e.target.querySelector('button');
+  btn.disabled = true;
+  const res = await post({type: 'plan_login', email: email, code: code}).catch(() => null);
+  btn.disabled = false;
+  if (!res || !res.ok) {
+    $('#plErr').textContent = (res && res.msg) || 'Không kết nối được hệ thống, bạn thử lại nhé.';
+    return;
+  }
+  currentViewer = {email: email, code: code};
+  renderPlan(res.plan, res.name, code, email);
+};
+
+function renderPlan(plan, name, code, email) {
+  const box = $('#planResult');
+  if (!plan || !plan.days) { $('#plErr').textContent = 'Dữ liệu lịch tập đang cập nhật.'; return; }
+  let html = `<div class="info"><h3>${plan.title}</h3><p style="margin:0;font-size:14px">Xin chào <b>${name}</b> · Mã đơn: <b>${code}</b> · Quyền xem vĩnh viễn</p></div>`;
+  for (const [day, exercises] of Object.entries(plan.days)) {
+    html += `<div class="day-card"><h4>${day}</h4>`;
+    if (!exercises || !exercises.length) {
+      html += `<p class="note" style="text-align:left;padding:0">Ngày nghỉ / phục hồi</p>`;
+    } else {
+      exercises.forEach((ex) => {
+        const hasVid = ex.video && String(ex.video).trim() !== '';
+        html += `<div class="ex-row">
+          <div><b>${ex.name}</b>${ex.note ? `<div style="font-size:12px;color:#4f607e">${ex.note}</div>` : ''}</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="ex-meta">${ex.sets} set × ${ex.reps}</span>
+            <button class="ex-btn" ${hasVid ? '' : 'disabled'} data-vid="${encodeURIComponent(ex.video || '')}" data-name="${encodeURIComponent(ex.name)}">${hasVid ? 'XEM VIDEO' : 'Đang cập nhật'}</button>
+          </div>
+        </div>`;
+      });
+    }
+    html += `</div>`;
+  }
+  box.innerHTML = html;
+  box.querySelectorAll('.ex-btn[data-vid]').forEach(b => {
+    b.onclick = () => openVideo(decodeURIComponent(b.dataset.name), decodeURIComponent(b.dataset.vid));
+  });
+}
+
+/* ================= TRÌNH XEM VIDEO BẢO MẬT ================= */
+function toEmbedUrl(raw) {
+  raw = String(raw || '').trim();
+  let m = raw.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+  if (m) return `https://drive.google.com/file/d/${m[1]}/preview`;
+  m = raw.match(/(?:youtu\.be\/|youtube\.com\/watch\?v=|youtube\.com\/embed\/)([a-zA-Z0-9_-]+)/);
+  if (m) return `https://www.youtube.com/embed/${m[1]}?rel=0&modestbranding=1&playsinline=1`;
+  if (raw.startsWith('https://')) return raw;
+  if (/^[a-zA-Z0-9_-]{20,}$/.test(raw)) return `https://drive.google.com/file/d/${raw}/preview`;
+  return '';
+}
+function openVideo(name, rawUrl) {
+  const url = toEmbedUrl(rawUrl);
+  if (!url) { alert('Link video chưa hợp lệ.'); return; }
+  $('#vidTitle').textContent = 'VIDEO: ' + name;
+  $('#vidMark').textContent = `${currentViewer.email} · ${currentViewer.code} · ANH QUỐC FITNESS`;
+  $('#vidFrame').src = url + (url.includes('?') ? '&' : '?') + 'autoplay=1';
+  $('#vidWrap').classList.remove('locked');
+  $('#vidModal').hidden = false;
+  document.body.style.overflow = 'hidden';
+}
+function closeVideo() {
+  $('#vidModal').hidden = true;
+  $('#vidFrame').src = '';
+  $('#vidWrap').classList.remove('locked');
+  document.body.style.overflow = '';
+}
+$('#closeVid').onclick = closeVideo;
+document.addEventListener('visibilitychange', () => {
+  if (!$('#vidModal').hidden) {
+    if (document.hidden) $('#vidWrap').classList.add('locked');
+    else $('#vidWrap').classList.remove('locked');
+  }
+});
+window.addEventListener('blur', () => {
+  if (!$('#vidModal').hidden && !document.hidden) $('#vidWrap').classList.add('locked');
+});
+window.addEventListener('focus', () => {
+  if (!$('#vidModal').hidden && !document.hidden) $('#vidWrap').classList.remove('locked');
+});
+$('#vidModal').addEventListener('contextmenu', e => e.preventDefault());
+
+/* ================= TÍNH TDEE + MACRO ================= */
+let lastTDEE = null;
+function updateMacroLive() {
+  const c = Number($('#pCarb').value) || 0;
+  const p = Number($('#pPro').value) || 0;
+  const f = Number($('#pFat').value) || 0;
+  const sum = c + p + f;
+  const hint = $('#macroSumHint');
+  if (sum === 100) {
+    hint.textContent = `Tổng: 100% ✓ (Carb ${c}% · Protein ${p}% · Fat ${f}%)`;
+    hint.style.color = '#1f7a3a';
+  } else {
+    hint.textContent = `Tổng hiện tại: ${sum}% — cần đúng 100% để tính`;
+    hint.style.color = '#c0162c';
+  }
+}
+$$('.preset').forEach(b => {
+  b.onclick = () => {
+    $('#pCarb').value = b.dataset.c;
+    $('#pPro').value = b.dataset.p;
+    $('#pFat').value = b.dataset.f;
+    updateMacroLive();
+  };
+});
+['pCarb','pPro','pFat'].forEach(id => $('#' + id).addEventListener('input', updateMacroLive));
+updateMacroLive();
+
+$('#tdeeForm').onsubmit = async e => {
+  e.preventDefault();
+  $('#tdeeErr').textContent = '';
+  const gender = (document.querySelector('input[name="tGender"]:checked') || {}).value || 'Nam';
+  const age = Number(v('tAge'));
+  const height = Number(v('tHeight'));
+  const weight = Number(v('tWeight'));
+  const act = Number(v('tAct'));
+  const carbP = Number(v('pCarb'));
+  const proP = Number(v('pPro'));
+  const fatP = Number(v('pFat'));
+
+  if (carbP + proP + fatP !== 100) {
+    $('#tdeeErr').textContent = 'Tổng tỷ lệ Carb + Protein + Fat phải đúng bằng 100%.';
+    return;
+  }
+  const bmr = Math.round(10 * weight + 6.25 * height - 5 * age + (gender === 'Nam' ? 5 : -161));
+  const tdee = Math.round(bmr * act);
+  const carbKcal = Math.round(tdee * carbP / 100);
+  const proKcal  = Math.round(tdee * proP  / 100);
+  const fatKcal  = Math.round(tdee * fatP  / 100);
+  const carbG = Math.round(carbKcal / 4);
+  const proG  = Math.round(proKcal  / 4);
+  const fatG  = Math.round(fatKcal  / 9);
+
+  lastTDEE = {
+    name: v('tName'), email: v('tEmail'),
+    gender, age, height, weight, activity: act,
+    bmr, tdee, carbP, proP, fatP,
+    carbKcal, proKcal, fatKcal,
+    carbG, proG, fatG
+  };
+
+  $('#tdeeRes').innerHTML = `
+    <div class="res-box">
+      <div style="font-weight:900;color:var(--navy);font-size:17px">KẾT QUẢ ƯỚC TÍNH</div>
+      <div class="res-grid">
+        <div class="res-item">BMR (chuyển hoá cơ bản)<b>${bmr} kcal/ngày</b></div>
+        <div class="res-item">TDEE (duy trì mỗi ngày)<b>${tdee} kcal/ngày</b></div>
+      </div>
+      <div style="margin-top:14px;font-weight:800;color:var(--navy)">
+        Phân bổ Macro khách chọn: Carb ${carbP}% · Protein ${proP}% · Fat ${fatP}%
+      </div>
+      <div class="res-grid">
+        <div class="res-item">Carb (${carbP}%)<b>${carbG} g / ngày</b><span style="font-size:12px;color:#4f607e">${carbKcal} kcal · 1g Carb = 4 kcal</span></div>
+        <div class="res-item">Protein (${proP}%)<b>${proG} g / ngày</b><span style="font-size:12px;color:#4f607e">${proKcal} kcal · 1g Protein = 4 kcal</span></div>
+        <div class="res-item">Fat (${fatP}%)<b>${fatG} g / ngày</b><span style="font-size:12px;color:#4f607e">${fatKcal} kcal · 1g Fat = 9 kcal</span></div>
+        <div class="res-item">Tổng kiểm tra<b>${carbKcal + proKcal + fatKcal} kcal</b><span style="font-size:12px;color:#4f607e">≈ TDEE ${tdee} kcal</span></div>
+      </div>
+      <p class="note" style="text-align:left;padding:10px 0 0">Bạn tự chọn thực phẩm miễn đạt đủ 3 con số gram ở trên. Có thể chụp màn hình hoặc bấm nút dưới để lưu/gửi về Gmail.</p>
+      <button class="btn line" type="button" id="saveTdeeBtn" style="margin-top:8px">LƯU &amp; GỬI KẾT QUẢ VỀ GMAIL</button>
+      <p class="err" id="tdeeSaveMsg"></p>
+    </div>`;
+
+  $('#saveTdeeBtn').onclick = async () => {
+    $('#tdeeSaveMsg').textContent = 'Đang lưu...';
+    const res = await post(Object.assign({type: 'tdee'}, lastTDEE)).catch(() => null);
+    $('#tdeeSaveMsg').textContent = res && res.ok
+      ? 'Đã lưu kết quả' + (lastTDEE.email ? ' và gửi về Gmail của bạn.' : ' và gửi về Gmail admin.')
+      : 'Chưa lưu được, bạn thử lại hoặc chụp màn hình nhé.';
+  };
+};
+
+/* ================= MENU & HIỆU ỨNG ================= */
 $('#burger').onclick = () => $('#menu').classList.add('open');
 $('#closeMenu').onclick = () => $('#menu').classList.remove('open');
 $$('#menu a').forEach(a => a.onclick = () => $('#menu').classList.remove('open'));
 
-// Hiệu ứng theo mùa, đổi tự động theo tháng. Sửa MAP nếu muốn đổi.
 const MAP = {1:'petal',2:'petal',3:'petal',4:'sun',5:'sun',6:'sun',7:'wind',8:'wind',9:'wind',10:'snow',11:'snow',12:'snow'};
 const ICON = {petal: '🌸', snow: '❄', wind: '🍂'};
 const fx = $('#fx'), kind = MAP[new Date().getMonth() + 1];
