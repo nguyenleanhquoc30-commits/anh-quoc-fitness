@@ -537,6 +537,10 @@ async function submitRegAndProof(includeProof) {
     return;
   }
   $('#err4').textContent = '';
+  if (includeProof && $('#proof').files[0]?.size > 3e6) {
+  $('#err4').textContent = 'Ảnh trên 3MB. Bạn chụp lại nhé.';
+    return;
+  }
   $('#n4').disabled = true;
   $('#skip4').disabled = true;
 
