@@ -123,14 +123,14 @@ input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid va
 <!-- ================= LỊCH TẬP TRẢ PHÍ ================= -->
 <section id="lich-tap">
   <h2>LỊCH TẬP CÁ NHÂN HOÁ</h2>
-  <p class="note" style="margin:-10px 0 18px">Mua riêng từng lịch · 500.000đ / lịch · Sở hữu vĩnh viễn · Có video hướng dẫn chi tiết</p>
+  <p class="note" style="margin:-10px 0 18px">Lịch tập cá nhân hoá có video hướng dẫn chi tiết</p>
   <div class="grid">
-    <div class="card"><div class="top">6 BUỔI / TUẦN<br>Push – Pull – Leg</div><div class="price">500.000đ</div><p class="note">Vĩnh viễn · Full Body 6 ngày</p><button class="btn" data-pkg="PLAN1">MUA LỊCH TẬP</button></div>
-    <div class="card"><div class="top">5 BUỔI / TUẦN<br>Push – Pull – Leg – Upper – Lower</div><div class="price">500.000đ</div><p class="note">Vĩnh viễn · 5 ngày / tuần</p><button class="btn" data-pkg="PLAN2">MUA LỊCH TẬP</button></div>
-    <div class="card"><div class="top">3 BUỔI / TUẦN<br>Full Body T2 - 4 - 6</div><div class="price">500.000đ</div><p class="note">Vĩnh viễn · 3 ngày / tuần</p><button class="btn" data-pkg="PLAN3">MUA LỊCH TẬP</button></div>
-    <div class="card"><div class="top">4 BUỔI / TUẦN<br>Upper – Lower</div><div class="price">500.000đ</div><p class="note">Vĩnh viễn · 4 ngày / tuần</p><button class="btn" data-pkg="PLAN4">MUA LỊCH TẬP</button></div>
-    <div class="card"><div class="top">5 BUỔI / TUẦN<br>5-Day Bro Split</div><div class="price">500.000đ</div><p class="note">Vĩnh viễn · 1 nhóm cơ / ngày</p><button class="btn" data-pkg="PLAN5">MUA LỊCH TẬP</button></div>
-    <div class="card"><div class="top">6 BUỔI / TUẦN<br>Full Body (6 buổi/tuần)</div><div class="price">500.000đ</div><p class="note">Vĩnh viễn · 6 ngày / tuần</p><button class="btn" data-pkg="PLAN6">MUA LỊCH TẬP</button></div>
+    <div class="card"><div class="top">6 BUỔI / TUẦN<br>Push – Pull – Leg</div><div class="price">500.000đ</div><button class="btn" data-pkg="PLAN1">MUA LỊCH TẬP</button></div>
+    <div class="card"><div class="top">5 BUỔI / TUẦN<br>Push – Pull – Leg – Upper – Lower</div><div class="price">500.000đ</div><button class="btn" data-pkg="PLAN2">MUA LỊCH TẬP</button></div>
+    <div class="card"><div class="top">3 BUỔI / TUẦN<br>Full Body</div><div class="price">500.000đ</div><button class="btn" data-pkg="PLAN3">MUA LỊCH TẬP</button></div>
+    <div class="card"><div class="top">4 BUỔI / TUẦN<br>Upper – Lower</div><div class="price">500.000đ</div><button class="btn" data-pkg="PLAN4">MUA LỊCH TẬP</button></div>
+    <div class="card"><div class="top">5 BUỔI / TUẦN<br>5-Day Bro Split</div><div class="price">500.000đ</div><button class="btn" data-pkg="PLAN5">MUA LỊCH TẬP</button></div>
+    <div class="card"><div class="top">6 BUỔI / TUẦN<br>Full Body (6 buổi/tuần)</div><div class="price">500.000đ</div><button class="btn" data-pkg="PLAN6">MUA LỊCH TẬP</button></div>
   </div>
 
   <div class="box" id="xem-lich-tap">
@@ -197,6 +197,26 @@ input,select,textarea{width:100%;font:inherit;padding:12px;border:1.5px solid va
     </form>
     <p class="err" id="tdeeErr"></p>
     <div id="tdeeRes"></div>
+  </div>
+
+  <div class="box">
+    <h3>Mục tiêu giảm cân / tăng cân</h3>
+    <p class="note" style="text-align:left;padding:0 0 10px">Số kcal tính theo ví dụ TDEE 2.500 kcal. Mức thực tế của bạn = TDEE × tỷ lệ tương ứng.</p>
+    <div class="res-grid">
+      <div class="res-item">
+        <span style="display:block;font-weight:900;color:var(--navy);font-size:16px;margin-bottom:6px">Giảm cân</span>
+        Ít: thâm hụt 10% TDEE (khoảng −250 kcal/ngày)<br>
+        Vừa: thâm hụt 20% TDEE (khoảng −500 kcal/ngày)<br>
+        Nhiều: thâm hụt 25% TDEE (khoảng −625 kcal/ngày)
+      </div>
+      <div class="res-item">
+        <span style="display:block;font-weight:900;color:var(--navy);font-size:16px;margin-bottom:6px">Tăng cân</span>
+        Ít: ăn dư 10% TDEE (khoảng +250 kcal/ngày)<br>
+        Vừa: ăn dư 15% TDEE (khoảng +375 kcal/ngày)<br>
+        Nhiều: ăn dư 20% TDEE (khoảng +500 kcal/ngày)
+      </div>
+    </div>
+    <p class="note" style="text-align:left;padding:12px 0 0">Các mức này bám theo khuyến nghị phổ biến về dinh dưỡng thể thao: giảm hoặc tăng không quá 25% TDEE, tốc độ thay đổi không vượt 1% cân nặng mỗi tuần, và khi giảm thì không nên ăn dưới 1.200 kcal (nữ) hoặc 1.500 kcal (nam).</p>
   </div>
 </section>
 
@@ -430,7 +450,7 @@ const BANK = {bin: 'MB', acc: '8247100449887', name: 'NGUYEN LE ANH QUOC'};
 const PKG = {
   PLAN1: ['Lịch tập 6 buổi/tuần: Push – Pull – Leg', 500000, 6],
   PLAN2: ['Lịch tập 5 buổi/tuần: Push – Pull – Leg – Upper – Lower', 500000, 5],
-  PLAN3: ['Lịch tập 3 buổi/tuần: Full Body T2 - 4 - 6', 500000, 3],
+  PLAN3: ['Lịch tập 3 buổi/tuần: Full Body', 500000, 3],
   PLAN4: ['Lịch tập 4 buổi/tuần: Upper – Lower', 500000, 4],
   PLAN5: ['Lịch tập 5 buổi/tuần: 5-Day Bro Split (1 nhóm cơ/ngày)', 500000, 5],
   PLAN6: ['Lịch tập 6 buổi/tuần: Full Body (6 buổi/tuần)', 500000, 6],
